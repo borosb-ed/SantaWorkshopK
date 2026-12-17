@@ -64,6 +64,8 @@ namespace SantaWorkshop.ViewModels
         public RelayCommand BuildDollCommand { get; }
         public RelayCommand BuildRobotCommand { get; }
 
+        public RelayCommand LoadSleighCommand { get; }
+
         public MainViewModel()
         {
             _workshop = new Workshop();
@@ -79,7 +81,30 @@ namespace SantaWorkshop.ViewModels
             BuildDollCommand = new RelayCommand(()=> { BuildToy(ToyType.Doll); });
             BuildRobotCommand = new RelayCommand(()=> { BuildToy(ToyType.Robot); });
 
+            LoadSleighCommand = new RelayCommand(LoadSleigh);
+
             StatusText = "Welcome to Santa's workshop!";
+            Refresh();
+        }
+
+        private void LoadSleigh()
+        {
+            if (_workshop.HoursLeft == 0)
+            {
+                StatusText = "The day is over, no hours left.";
+            }
+            else
+            {
+                int points = _workshop.LoadSleigh();
+                if(points == 0)
+                {
+                    StatusText = "None of the orders can be filled from the workbench.";
+                }
+                else
+                {
+                    StatusText = $"Delivered: +{points} points";
+                }
+            }
             Refresh();
         }
 

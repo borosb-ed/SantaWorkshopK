@@ -61,6 +61,35 @@ namespace SantaWorkshop.Models
             AddRandomOrder();
         }
 
+        public int LoadSleigh()
+        {
+            if (HoursLeft == 0)
+            {
+                return 0;
+            }
+
+            int sum = 0;
+            List<Order> delivered = new List<Order>();
+            foreach (Order order in _orders)
+            {
+                if (_workbench.Contains(order.Toy))
+                {
+                    _workbench.Remove(order.Toy);
+                    sum += order.Reward;
+                    delivered.Add(order);
+                }
+            }
+
+            foreach (Order item in delivered)
+            {
+                _orders.Remove(item);
+                AddRandomOrder();
+            }
+            Score += sum;
+            HoursLeft--;
+            return sum;
+        }
+
         public bool Build(ToyType toy)
         {
             if (CanBuild(toy))
