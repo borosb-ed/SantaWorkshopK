@@ -60,6 +60,10 @@ namespace SantaWorkshop.ViewModels
         public RelayCommand GatherWoodCommand { get; }
         public RelayCommand MixPaintCommand { get; }
 
+        public RelayCommand BuildCarCommand { get; }
+        public RelayCommand BuildDollCommand { get; }
+        public RelayCommand BuildRobotCommand { get; }
+
         public MainViewModel()
         {
             _workshop = new Workshop();
@@ -71,7 +75,24 @@ namespace SantaWorkshop.ViewModels
             GatherWoodCommand = new RelayCommand(GatherWood);
             MixPaintCommand = new RelayCommand(MixPaint);
 
+            BuildCarCommand = new RelayCommand(()=> { BuildToy(ToyType.Car); });
+            BuildDollCommand = new RelayCommand(()=> { BuildToy(ToyType.Doll); });
+            BuildRobotCommand = new RelayCommand(()=> { BuildToy(ToyType.Robot); });
+
             StatusText = "Welcome to Santa's workshop!";
+            Refresh();
+        }
+
+        private void BuildToy(ToyType toy)
+        {
+            if (_workshop.Build(toy))
+            {
+                StatusText = $"{_workshop.GetToyName(toy)} built.";
+            }
+            else
+            {
+                StatusText = "Not enough materials or hours left.";
+            }
             Refresh();
         }
 
